@@ -43,8 +43,9 @@
   </div>
 
   <script>
+    const ns = "http://" + "www.w3.org/2000/svg";
     const svg = (t, a, b) => "data:image/svg+xml;utf8," + encodeURIComponent(
-      '<svg xmlns="http://w3.org" width="200" height="200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + a + '"/><stop offset="100%" stop-color="' + b + '"/></linearGradient></defs><rect width="200" height="200" fill="url(#g)"/><text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" font-family="sans-serif">' + t + '</text></svg>'
+      '<svg xmlns="' + ns + '" width="200" height="200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + a + '"/><stop offset="100%" stop-color="' + b + '"/></linearGradient></defs><rect width="200" height="200" fill="url(#g)"/><text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" font-family="sans-serif">' + t + '</text></svg>'
     );
 
     const ITEMS = [
@@ -88,8 +89,10 @@
       const btn = document.getElementById("waBtn");
       btn.disabled = total === 0;
       btn.onclick = () => {
+        const phone = "85269327479";
         const msg = "落單（示範小店）\n" + lines.join("\n") + "\n合計：HK$" + total + "\n來源：" + refId;
-        window.location.href = "https://whatsapp.com" + encodeURIComponent(msg);
+        const target = "https://" + "wa.me/" + phone + "?text=" + encodeURIComponent(msg);
+        window.location.href = target;
       };
     }
 
