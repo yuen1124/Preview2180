@@ -3,101 +3,339 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>小店簡化落單範本（$1,880 入門合作版）</title>
+  <title>GlowHK 示範小店｜PriceHK 輕量起步餐樣板</title>
+  <meta name="description" content="一頁式 RWD 示範樣板：支援繁/EN 切換、最多 15 款商品展示、一鍵 WhatsApp 落單及 Google 地圖。" />
   <style>
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    body { margin: 0; background: #f6f7f9; color: #111827; padding-bottom: 92px; }
-    header { background: #fff; padding: 14px 16px; border-bottom: 1px solid #e5e7eb; position: sticky; top: 0; z-index: 10; }
-    header h1 { margin: 0; font-size: 17px; }
-    header p { margin: 4px 0 0; font-size: 12px; color: #6b7280; }
-    .wrap { max-width: 680px; margin: 12px auto; padding: 0 12px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 10px; display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
-    .pic { width: 76px; height: 76px; border-radius: 10px; object-fit: cover; flex: 0 0 auto; background: #eef2f7; }
-    .info { flex: 1; min-width: 0; }
-    .name { font-weight: 700; font-size: 15px; }
-    .meta { font-size: 12px; color: #6b7280; margin-top: 2px; }
-    .price { font-weight: 800; margin-top: 6px; font-size: 15px; }
-    .qty { display: flex; align-items: center; gap: 6px; }
-    .qty button { width: 30px; height: 30px; border: 1px solid #d1d5db; background: #fff; border-radius: 8px; font-size: 16px; cursor: pointer; }
-    .bar { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid #e5e7eb; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .btn { background: #16a34a; color: #fff; border: 0; border-radius: 10px; padding: 12px 16px; font-weight: 700; cursor: pointer; }
-    .btn:disabled { background: #9ca3af; }
-    .note { font-size: 11px; color: #6b7280; margin-top: 12px; }
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #0ea5e9;
+      --wa: #16a34a;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    /* Demo 頂部提示條 */
+    .demo-banner {
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 0.82rem;
+      text-align: center;
+      padding: 8px 12px;
+    }
+    .demo-banner span { color: #fbbf24; font-weight: 700; }
+
+    /* 導航列 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand { font-size: 1.15rem; font-weight: 800; color: var(--text); }
+    .brand small { color: var(--accent); font-weight: 600; font-size: 0.8rem; margin-left: 6px; }
+    .lang-toggle {
+      display: flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 12px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .lang-btn.active {
+      background: var(--text);
+      color: #fff;
+    }
+
+    /* 主視覺 Hero */
+    .hero {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 16px 28px;
+      text-align: center;
+    }
+    .hero h1 { font-size: 1.85rem; font-weight: 800; margin-bottom: 10px; }
+    .hero p { color: var(--muted); max-width: 600px; margin: 0 auto 20px; font-size: 0.98rem; }
+    .hero-btn {
+      display: inline-block;
+      background: var(--wa);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+    }
+
+    /* 商品網格（示範 12 款，方案上限 15 款） */
+    .section {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 16px 36px;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .section-head h2 { font-size: 1.25rem; }
+    .quota-badge {
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: #e0f2fe;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .thumb {
+      height: 150px;
+      background: linear-gradient(135deg, #e0f2fe, #f1f5f9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+    }
+    .card-body { padding: 14px; flex: 1; display: flex; flex-direction: column; }
+    .card-title { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .card-desc { font-size: 0.84rem; color: var(--muted); margin-bottom: 10px; flex: 1; }
+    .card-price { font-size: 1.1rem; font-weight: 800; color: var(--text); margin-bottom: 10px; }
+    .order-btn {
+      display: block;
+      text-align: center;
+      background: var(--wa);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 8px;
+    }
+
+    /* 店舖資訊與 Google 地圖 */
+    .store-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 20px;
+    }
+    @media (max-width: 720px) {
+      .store-box { grid-template-columns: 1fr; }
+    }
+    .store-info h3 { font-size: 1.15rem; margin-bottom: 10px; }
+    .store-info p { font-size: 0.92rem; color: var(--muted); margin-bottom: 8px; }
+    .map-frame {
+      width: 100%;
+      height: 220px;
+      border: 0;
+      border-radius: 12px;
+    }
+
+    /* 頁底 */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 16px 36px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1>IG 小店落單範本（$1,880）</h1>
-    <p>共用標準圖・只改價唔換相・授權同步本地格價平台（不含第三方會員及金流託管）</p>
-  </header>
 
-  <main class="wrap" id="list"></main>
-  <div class="wrap note">同步欄位：shop_id、sku_key、price、updated_at、link_unlocked。</div>
-
-  <div class="bar">
-    <div>
-      <div style="font-size:12px;color:#6b7280;" id="status">已解鎖導購</div>
-      <div style="font-size:17px;font-weight:800;">合計：HK$<span id="total">0</span></div>
-    </div>
-    <button class="btn" id="waBtn" disabled>WhatsApp 落單</button>
+  <div class="demo-banner" id="demoBanner">
+    <span>LIVE DEMO 樣板</span>｜此頁展示「輕量起步餐 HK$2,180」實際網站效果（一頁式＋繁/EN＋最多 15 款＋WhatsApp 落單＋地圖）
   </div>
 
-  <script>
-    const ns = "http://" + "www.w3.org/2000/svg";
-    const svg = (t, a, b) => "data:image/svg+xml;utf8," + encodeURIComponent(
-      '<svg xmlns="' + ns + '" width="200" height="200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + a + '"/><stop offset="100%" stop-color="' + b + '"/></linearGradient></defs><rect width="200" height="200" fill="url(#g)"/><text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" font-family="sans-serif">' + t + '</text></svg>'
-    );
+  <header>
+    <div class="nav">
+      <div class="brand">GlowHK Beauty <small>DEMO</small></div>
+      <div class="lang-toggle">
+        <button class="lang-btn active" data-lang="zh">繁</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
 
-    const ITEMS = [
-      { sku_key: "sk_serum_50", name: "保濕修護精華 50ml", spec: "行貨／現貨", price: 198, img: svg("SERUM", "#0f766e", "#14b8a6") },
-      { sku_key: "cm_lip_01", name: "潤色護唇膏", spec: "現貨", price: 88, img: svg("LIP CARE", "#9d174d", "#ec4899") },
-      { sku_key: "dl_tissue_12", name: "抽取式面紙 12包", spec: "日用", price: 65, img: svg("TISSUE", "#334155", "#64748b") }
+  <section class="hero">
+    <h1 id="heroTitle">精選美妝與日常好物，一鍵 WhatsApp 留貨</h1>
+    <p id="heroDesc">專為香港本地小店及 IG 商店而設的一頁式網店樣板。客人撳一下就開到 WhatsApp 自動帶出產品名與價錢，唔使逐件打字問價。</p>
+    <a class="hero-btn" id="heroCta" target="_blank" rel="noopener">WhatsApp 即時查詢</a>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 id="catalogTitle">熱賣商品展示</h2>
+      <span class="quota-badge" id="quotaBadge">示範中：6 款（此方案上限 15 款）</span>
+    </div>
+    <div class="grid" id="productGrid"></div>
+  </section>
+
+  <section class="section">
+    <div class="store-box">
+      <div class="store-info">
+        <h3 id="storeTitle">門市位置與聯絡資料</h3>
+        <p id="storeAddr">📍 地址：香港銅鑼灣軒尼詩道 500 號（示範地址）</p>
+        <p id="storeHours">🕒 營業時間：星期一至日 12:00 – 21:00</p>
+        <p id="storePay">💳 付款方式：FPS / PayMe / 現金（直入商戶戶口，不經中介代收）</p>
+        <a class="hero-btn" id="storeWaBtn" style="margin-top:10px;" target="_blank" rel="noopener">預約到店取貨</a>
+      </div>
+      <iframe
+        class="map-frame"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=Causeway%20Bay%20Hong%20Kong&t=&z=15&ie=UTF8&iwloc=&output=embed">
+      </iframe>
+    </div>
+  </section>
+
+  <footer id="footerText">
+    此為 PriceHK × AI Lab HK「輕量起步餐（HK$2,180，5–10 個工作天）」示範樣板。<br />
+    靜態前端交付（不綁死封閉後台，可取回原始碼）｜商戶直客 0 抽佣｜不代收貨款
+  </footer>
+
+  <script>
+    // 換成你自己的 WhatsApp 號碼（唔好加 + 或空格）
+    const WHATSAPP_PHONE = "85200000000";
+
+    const UI = {
+      zh: {
+        demoBanner: '<span>LIVE DEMO 樣板</span>｜此頁展示「輕量起步餐 HK$2,180」實際網站效果（一頁式＋繁/EN＋最多 15 款＋WhatsApp 落單＋地圖）',
+        heroTitle: "精選美妝與日常好物，一鍵 WhatsApp 留貨",
+        heroDesc: "專為香港本地小店及 IG 商店而設的一頁式網店樣板。客人撳一下就開到 WhatsApp 自動帶出產品名與價錢，唔使逐件打字問價。",
+        heroCta: "WhatsApp 即時查詢",
+        heroWaMsg: "你好，我想查詢 GlowHK 示範店舖嘅貨品。",
+        catalogTitle: "熱賣商品展示",
+        quotaBadge: "示範中：6 款（此方案上限 15 款）",
+        orderBtn: "WhatsApp 落單",
+        storeTitle: "門市位置與聯絡資料",
+        storeAddr: "📍 地址：香港銅鑼灣軒尼詩道 500 號（示範地址）",
+        storeHours: "🕒 營業時間：星期一至日 12:00 – 21:00",
+        storePay: "💳 付款方式：FPS / PayMe / 現金（直入商戶戶口，不經中介代收）",
+        storeWaBtn: "預約到店取貨",
+        footerText: "此為 PriceHK × AI Lab HK「輕量起步餐（HK$2,180，5–10 個工作天）」示範樣板。<br />靜態前端交付（不綁死封閉後台，可取回原始碼）｜商戶直客 0 抽佣｜不代收貨款"
+      },
+      en: {
+        demoBanner: '<span>LIVE DEMO</span>｜Preview of Starter Plan HK$2,180 (One-page + ZH/EN + up to 15 items + WhatsApp order + Map)',
+        heroTitle: "Curated Beauty & Daily Essentials, Order via WhatsApp",
+        heroDesc: "A clean one-page template built for local HK shops & IG stores. Customers tap once to send product name & price directly to your WhatsApp.",
+        heroCta: "Chat on WhatsApp",
+        heroWaMsg: "Hi, I'd like to inquire about products at GlowHK Demo Store.",
+        catalogTitle: "Featured Products",
+        quotaBadge: "Showing 6 demo items (Plan limit: 15 items)",
+        orderBtn: "Order on WhatsApp",
+        storeTitle: "Store Location & Contact",
+        storeAddr: "📍 Address: 500 Hennessy Road, Causeway Bay, HK (Demo)",
+        storeHours: "🕒 Hours: Mon–Sun 12:00 – 21:00",
+        storePay: "💳 Payment: FPS / PayMe / Cash (Direct to merchant, no middleman)",
+        storeWaBtn: "Book In-Store Pickup",
+        footerText: "Demo template for PriceHK × AI Lab HK Starter Plan (HK$2,180, 5–10 business days).<br />Static frontend delivery (no locked CMS, source exportable) | 0% commission on direct sales"
+      }
+    };
+
+    const PRODUCTS = [
+      { emoji: "🧴", price: "HK$128", zh: ["保濕修復精華 30ml", "深層補水、敏弱肌適用"], en: ["Hydrating Repair Serum 30ml", "Deep hydration, gentle formula"] },
+      { emoji: "🫧", price: "HK$75", zh: ["氨基酸潔面泡 150ml", "溫和潔淨唔緊繃"], en: ["Amino Cleansing Foam 150ml", "Gentle cleanse, non-stripping"] },
+      { emoji: "🎭", price: "HK$88", zh: ["舒緩補水面膜 (10片裝)", "日常急救保濕推介"], en: ["Soothing Sheet Mask (10 pcs)", "Daily quick hydration boost"] },
+      { emoji: "☀️", price: "HK$115", zh: ["清爽水感防曬 SPF50+", "不泛白、適合香港天氣"], en: ["Lightweight Sunscreen SPF50+", "No white cast, humid-weather friendly"] },
+      { emoji: "💧", price: "HK$98", zh: ["玻尿酸爽膚水 200ml", "二次清潔兼鎖水"], en: ["Hyaluronic Toner 200ml", "Balances & locks in moisture"] },
+      { emoji: " lip ", emoji: "💄", price: "HK$145", zh: ["霧面保濕唇釉", "顯白豆沙色、持久不顯紋"], en: ["Velvet Lip Tint", "Soft rosewood shade, long-lasting"] }
     ];
 
-    const qty = {};
-    const refId = new URLSearchParams(location.search).get("ref") || "direct_shop";
+    function render(lang) {
+      const t = UI[lang];
+      document.getElementById("demoBanner").innerHTML = t.demoBanner;
+      document.getElementById("heroTitle").textContent = t.heroTitle;
+      document.getElementById("heroDesc").textContent = t.heroDesc;
+      document.getElementById("catalogTitle").textContent = t.catalogTitle;
+      document.getElementById("quotaBadge").textContent = t.quotaBadge;
+      document.getElementById("storeTitle").textContent = t.storeTitle;
+      document.getElementById("storeAddr").textContent = t.storeAddr;
+      document.getElementById("storeHours").textContent = t.storeHours;
+      document.getElementById("storePay").textContent = t.storePay;
+      document.getElementById("footerText").innerHTML = t.footerText;
 
-    function render() {
-      const list = document.getElementById("list");
-      list.innerHTML = "";
-      let total = 0, lines = [];
+      const heroUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(t.heroWaMsg)}`;
+      const heroCta = document.getElementById("heroCta");
+      heroCta.textContent = t.heroCta;
+      heroCta.href = heroUrl;
 
-      ITEMS.forEach(p => {
-        const q = qty[p.sku_key] || 0;
-        total += q * p.price;
-        if (q > 0) lines.push("- " + p.name + " x" + q + " = $" + (p.price * q));
+      const storeWaBtn = document.getElementById("storeWaBtn");
+      storeWaBtn.textContent = t.storeWaBtn;
+      storeWaBtn.href = heroUrl;
 
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          <img class="pic" src="${p.img}" alt="${p.name}" />
-          <div class="info">
-            <div class="name">${p.name}</div>
-            <div class="meta">${p.spec}</div>
-            <div class="price">HK$${p.price}</div>
-          </div>
-          <div class="qty">
-            <button onclick="chg('${p.sku_key}',-1)">-</button>
-            <span style="min-width:18px;text-align:center;font-weight:700;">${q}</span>
-            <button onclick="chg('${p.sku_key}',1)">+</button>
+      document.getElementById("productGrid").innerHTML = PRODUCTS.map((p) => {
+        const [name, desc] = p[lang];
+        const msg = lang === "zh"
+          ? `你好，我想落單：${name}（${p.price}）`
+          : `Hi, I'd like to order: ${name} (${p.price})`;
+        return `
+          <div class="card">
+            <div class="thumb">${p.emoji}</div>
+            <div class="card-body">
+              <div class="card-title">${name}</div>
+              <div class="card-desc">${desc}</div>
+              <div class="card-price">${p.price}</div>
+              <a class="order-btn" href="https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${t.orderBtn}</a>
+            </div>
           </div>
         `;
-        list.appendChild(card);
-      });
+      }).join("");
 
-      document.getElementById("total").textContent = total;
-      const btn = document.getElementById("waBtn");
-      btn.disabled = total === 0;
-      btn.onclick = () => {
-        const phone = "85269327479";
-        const msg = "落單（示範小店）\n" + lines.join("\n") + "\n合計：HK$" + total + "\n來源：" + refId;
-        const target = "https://" + "wa.me/" + phone + "?text=" + encodeURIComponent(msg);
-        window.location.href = target;
-      };
+      document.querySelectorAll(".lang-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
     }
 
-    window.chg = (k, d) => { qty[k] = Math.max(0, (qty[k] || 0) + d); render(); };
-    render();
+    document.querySelector(".lang-toggle").addEventListener("click", (e) => {
+      const btn = e.target.closest(".lang-btn");
+      if (btn) render(btn.dataset.lang);
+    });
+
+    render("zh");
   </script>
 </body>
 </html>
